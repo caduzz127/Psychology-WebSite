@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Atendimento psicológico online com acolhimento, escuta e cuidado. Conheça o trabalho da psicóloga Gabi Melo.">
+    <title>Psicóloga Gabi Melo | Atendimento psicológico online</title>
+
+    <style>
+        :root {
+            --rosa: #bd7f78;
+            --rosa-escuro: #9d625d;
+            --rosa-claro: #ead2cb;
+            --creme: #f9f3ed;
+            --bege: #e8dccd;
+            --marrom: #4f4039;
+            --texto: #5d5049;
+            --branco: #fff;
+            --sombra: 0 18px 45px rgba(79, 64, 57, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--texto);
+            background: var(--creme);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .section {
+            padding: 96px 0;
+        }
+
+        .section-tag {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--rosa-escuro);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--marrom);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 500;
+            line-height: 1.15;
+        }
+
+        h2 {
+            margin-bottom: 24px;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 12px 24px;
+            border: 1px solid var(--rosa);
+            border-radius: 999px;
+            background: var(--rosa);
+            color: var(--branco);
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            background: var(--rosa-escuro);
+            border-color: var(--rosa-escuro);
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            background: transparent;
+            color: var(--rosa-escuro);
+        }
+
+        .button-outline:hover,
+        .button-outline:focus-visible {
+            color: var(--branco);
+        }
+
+        /* Navegação */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgba(157, 98, 93, 0.15);
+            background: rgba(249, 243, 237, 0.94);
+            backdrop-filter: blur(12px);
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+            gap: 28px;
+        }
+
+        .brand {
+            color: var(--marrom);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.4rem;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 46px;
+            height: 46px;
+            padding: 10px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            margin: 5px auto;
+            border-radius: 2px;
+            background: var(--marrom);
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+
+        .menu-toggle:hover,
+        .menu-toggle:focus-visible {
+            background: var(--rosa-claro);
+            outline: none;
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .menu a:not(.button) {
+            padding: 8px 0;
+            border-bottom: 1px solid transparent;
+        }
+
+        .menu a:not(.button):hover,
+        .menu a[aria-current="page"] {
+            color: var(--rosa-escuro);
+            border-color: var(--rosa);
+        }
+
+        /* Banner já criado */
+        .hero-image {
+            width: 100%;
+            background: #eaded3;
+        }
+
+        .hero-image picture,
+        .hero-image img {
+            width: 100%;
+        }
+
+        /* Introdução */
+        .intro {
+            text-align: center;
+        }
+
+        .intro p {
+            max-width: 720px;
+            margin: 0 auto 32px;
+            font-size: 1.1rem;
+        }
+
+        .intro-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Como posso ajudar */
+        .help-section {
+            background: var(--branco);
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            padding: 34px 28px;
+            border: 1px solid rgba(189, 127, 120, 0.2);
+            border-radius: 20px;
+            background: var(--creme);
+        }
+
+        .card-number {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 22px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--rosa-claro);
+            color: var(--rosa-escuro);
+            font-weight: 700;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 1.45rem;
+        }
+
+        /* Sobre */
+        .about-grid,
+        .online-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: clamp(40px, 8vw, 100px);
+        }
+
+        .photo-placeholder {
+            display: grid;
+            min-height: 520px;
+            padding: 40px;
+            place-items: center;
+            border-radius: 28px 28px 140px 28px;
+            background: var(--bege);
+            color: var(--rosa-escuro);
+            text-align: center;
+        }
+
+        .about-copy p + p {
+            margin-top: 16px;
+        }
+
+        .professional-data {
+            margin-top: 24px;
+            padding-left: 20px;
+            border-left: 3px solid var(--rosa);
+        }
+
+        /* Atendimento */
+        .online-section {
+            background: var(--rosa-claro);
+        }
+
+        .steps {
+            display: grid;
+            gap: 18px;
+            margin-top: 30px;
+            list-style: none;
+        }
+
+        .steps li {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .steps strong {
+            display: grid;
+            flex: 0 0 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--rosa);
+            color: var(--branco);
+        }
+
+        .online-box {
+            padding: 42px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.65);
+            box-shadow: var(--sombra);
+        }
+
+        .online-box h3 {
+            margin-bottom: 18px;
+            font-size: 1.7rem;
+        }
+
+        /* Perguntas */
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        details {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--bege);
+        }
+
+        summary {
+            color: var(--marrom);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        details p {
+            padding-top: 14px;
+        }
+
+        /* Chamada final e rodapé */
+        .final-cta {
+            padding: 72px 20px;
+            background: var(--marrom);
+            color: var(--creme);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            color: var(--creme);
+        }
+
+        .final-cta p {
+            max-width: 640px;
+            margin: 0 auto 28px;
+        }
+
+        .footer {
+            padding: 34px 0;
+            background: #392e29;
+            color: var(--bege);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .navigation {
+                position: relative;
+                min-height: 68px;
+            }
+
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            .menu {
+                position: absolute;
+                top: calc(100% + 1px);
+                right: 0;
+                left: 0;
+                display: grid;
+                width: 100%;
+                max-height: 0;
+                padding: 0 20px;
+                overflow: hidden;
+                gap: 0;
+                border-radius: 0 0 18px 18px;
+                background: var(--creme);
+                box-shadow: 0 14px 28px rgba(79, 64, 57, 0.12);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-8px);
+                transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.2s ease, transform 0.3s ease,
+                    visibility 0.3s;
+            }
+
+            .menu.is-open {
+                max-height: 420px;
+                padding: 12px 20px 22px;
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .menu li {
+                width: 100%;
+            }
+
+            .menu a:not(.button) {
+                display: block;
+                width: 100%;
+                padding: 13px 4px;
+                border-bottom-color: var(--bege);
+            }
+
+            .menu .button {
+                width: 100%;
+                margin-top: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid,
+            .online-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-placeholder {
+                min-height: 360px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 28px, 1120px);
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .menu {
+                font-size: 0.9rem;
+            }
+
+            .hero-image source,
+            .hero-image img {
+                min-height: auto;
+            }
+
+            .online-box {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="container navigation" aria-label="Navegação principal">
+            <a class="brand" href="#inicio">Gabriela Melo</a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"
+                aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="menu" id="main-menu">
+                <li><a href="index.html" aria-current="page">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#atendimento">Atendimento</a></li>
+                <li><a href="#duvidas">Dúvidas</a></li>
+                <li><a class="button" href="#contato">Agendar conversa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <section class="hero-image" aria-label="Apresentação da psicóloga Gabi Melo">
+            <picture>
+                <source media="(max-width: 900px)" srcset="assets/imgs/banner-principal-mobile.png">
+                <img src="assets/imgs/banner-principal.png"
+                    alt="Psicóloga Gabi Melo em um ambiente acolhedor, apresentando seu atendimento online">
+            </picture>
+        </section>
+
+        <section class="section intro">
+            <div class="container">
+                <span class="section-tag">Um espaço para você</span>
+                <h1>Acolhimento para compreender o que você sente e viver com mais leveza</h1>
+                <p>
+                    A terapia pode ser um lugar seguro para olhar com calma para suas emoções,
+                    seus relacionamentos e os caminhos que você deseja construir.
+                </p>
+                <div class="intro-actions">
+                    <!-- Troque o # pelo link real do WhatsApp -->
+                    <a class="button" href="#contato">Quero agendar uma conversa</a>
+                    <a class="button button-outline" href="#sobre">Conheça meu trabalho</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section help-section" id="ajuda">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Como posso ajudar?</span>
+                    <h2>Um processo construído no seu ritmo</h2>
+                    <p>Alguns dos temas que podem ser trabalhados durante o acompanhamento psicológico:</p>
+                </div>
+
+                <div class="cards">
+                    <article class="card">
+                        <span class="card-number">01</span>
+                        <h3>Ansiedade e sobrecarga</h3>
+                        <p>Um espaço para reconhecer gatilhos, acolher emoções e desenvolver novas formas de lidar com o cotidiano.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-number">02</span>
+                        <h3>Autoestima e autoconhecimento</h3>
+                        <p>Um convite para compreender sua história, fortalecer sua relação consigo e fazer escolhas mais conscientes.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-number">03</span>
+                        <h3>Relacionamentos e mudanças</h3>
+                        <p>Apoio para atravessar conflitos, perdas, transições e os diferentes ciclos que fazem parte da vida.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="sobre">
+            <div class="container about-grid">
+                <div class="photo-placeholder">
+                    <p><strong>Espaço para uma segunda foto profissional</strong><br>Substitua este bloco por uma imagem da Gabi.</p>
+                </div>
+
+                <div class="about-copy">
+                    <span class="section-tag">Sobre mim</span>
+                    <h2>Prazer, sou Gabi Melo</h2>
+                    <p>
+                        Use este espaço para contar brevemente quem é a Gabi, o que a levou à psicologia
+                        e como ela enxerga o processo terapêutico. Um texto pessoal aproxima mais do que uma
+                        lista extensa de formações.
+                    </p>
+                    <p>
+                        Depois, explique sua abordagem e o tipo de ambiente que procura construir nas sessões:
+                        acolhedor, respeitoso, sem julgamentos e atento à individualidade de cada pessoa.
+                    </p>
+                    <div class="professional-data">
+                        <strong>Gabi Melo — Psicóloga</strong><br>
+                        CRP 00/000000 • Abordagem: preencher
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section online-section" id="atendimento">
+            <div class="container online-grid">
+                <div>
+                    <span class="section-tag">Atendimento online</span>
+                    <h2>Terapia onde você estiver</h2>
+                    <p>As sessões acontecem por videochamada, em um ambiente reservado e com horário combinado.</p>
+
+                    <ol class="steps">
+                        <li><strong>1</strong><span>Você entra em contato para tirar dúvidas e consultar os horários.</span></li>
+                        <li><strong>2</strong><span>Combinamos nosso primeiro encontro online.</span></li>
+                        <li><strong>3</strong><span>Conversamos sobre suas necessidades e construímos o processo em conjunto.</span></li>
+                    </ol>
+                </div>
+
+                <aside class="online-box">
+                    <h3>Informações práticas</h3>
+                    <p><strong>Modalidade:</strong> atendimento online</p>
+                    <p><strong>Público:</strong> preencher faixa etária atendida</p>
+                    <p><strong>Duração:</strong> preencher duração da sessão</p>
+                    <p><strong>Disponibilidade:</strong> preencher dias e períodos</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section" id="duvidas">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Perguntas frequentes</span>
+                    <h2>Talvez você queira saber</h2>
+                </div>
+
+                <div class="faq-list">
+                    <details>
+                        <summary>Como funciona a primeira sessão?</summary>
+                        <p>Use este espaço para explicar como acontece o primeiro encontro e o que a pessoa pode esperar dele.</p>
+                    </details>
+                    <details>
+                        <summary>Preciso saber exatamente o que dizer?</summary>
+                        <p>Não. Você pode começar falando sobre o que fez buscar ajuda; a conversa será conduzida com cuidado.</p>
+                    </details>
+                    <details>
+                        <summary>Como são realizados os encontros online?</summary>
+                        <p>Preencha com a plataforma utilizada e as orientações sobre privacidade, conexão e ambiente adequado.</p>
+                    </details>
+                    <details>
+                        <summary>Qual é o valor da sessão?</summary>
+                        <p>Explique aqui como a pessoa pode consultar valores, formas de pagamento e disponibilidade.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta" id="contato">
+            <div class="container">
+                <h2>Seu bem-estar importa</h2>
+                <p>Se você sente que este pode ser o momento de buscar apoio, entre em contato para conversarmos.</p>
+                <!-- Troque o # pelo link: https://wa.me/55DDDNUMERO -->
+                <a class="button" href="#">Falar com a Gabi pelo WhatsApp</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 Gabi Melo — Psicóloga • CRP 00/000000</p>
+            <p>Instagram: @preencher • E-mail: preencher</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainMenu = document.querySelector('#main-menu');
+
+        function closeMenu() {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+            mainMenu.classList.remove('is-open');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+
+            menuToggle.setAttribute('aria-expanded', String(!isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Abrir menu' : 'Fechar menu');
+            mainMenu.classList.toggle('is-open', !isOpen);
+        });
+
+        mainMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mainMenu.classList.contains('is-open')) {
+                closeMenu();
+                menuToggle.focus();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) closeMenu();
+        });
+    </script>
+</body>
+
+</html>
